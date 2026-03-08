@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SignaturePro | Professional HTML Email Signatures</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-navy: #0D1B2A;
+            --accent-gold: #F4A261;
+            --accent-gold-hover: #E76F51;
+            --text-dark: #1B263B;
+            --text-light: #E0E1DD;
+            --bg-light: #F8F9FA;
+            --white: #FFFFFF;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--bg-light);
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-gold);
+            color: var(--primary-navy);
+            box-shadow: 0 4px 15px rgba(244, 162, 97, 0.4);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-gold-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(231, 111, 81, 0.5);
+            color: var(--white);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--accent-gold);
+            color: var(--accent-gold);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: var(--accent-gold);
+            color: var(--primary-navy);
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, visibility;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: var(--primary-navy);
+            color: var(--white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(244, 162, 97, 0.05) 0%, rgba(13, 27, 42, 0) 50%);
+            z-index: 1;
+        }
+
+        nav {
+            padding: 1.5rem 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--white);
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--accent-gold);
+        }
+
+        .hero-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            padding: 4rem 0;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+
+        .hero-text h1 span {
+            color: var(--accent-gold);
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            color: var(--text-light);
+            max-width: 500px;
+        }
+
+        .before-after-container {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .ba-split {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .ba-box {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 1.5rem;
+            color: var(--text-dark);
+            position: relative;
+        }
+
+        .ba-label {
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: var(--primary-navy);
+            color: var(--white);
+            padding: 0.2rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 2px solid var(--accent-gold);
+        }
+
+        .sig-plain p {
+            font-family: monospace;
+            color: #666;
+            margin: 0;
+        }
+
+        .sig-pro {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            border-left: 4px solid var(--accent-gold);
+            padding-left: 1rem;
+        }
+
+        .sig-photo {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-gold);
+        }
+
+        .sig-details h4 {
+            font-size: 1.1rem;
+            color: var(--primary-navy);
+            margin-bottom: 0.2rem;
+        }
+
+        .sig-details .title {
+            font-size: 0.85rem;
+            color: #666;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .sig-contacts {
+            font-size: 0.8rem;
+            color: #444;
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .sig-socials {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .sig-socials .s-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--primary-navy);
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 6rem 0;
+            background-color: var(--white);
+            text-align: center;
+        }
+
+        .section-header {
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary-navy);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: #666;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .feature-card {
+            padding: 2.5rem 2rem;
+            border-radius: 15px;
+            background: var(--bg-light);
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: var(--white);
+            border-color: rgba(244, 162, 97, 0.3);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .f-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(13, 27, 42, 0.05);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.8rem;
+            color: var(--primary-navy);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover .f-icon {
+            background: var(--primary-navy);
+            color: var(--accent-gold);
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-navy);
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 6rem 0;
+            background-color: var(--bg-light);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .price-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .price-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .price-card.popular {
+            background: var(--primary-navy);
+            color: var(--white);
+            transform: scale(1.05);
+            border: 2px solid var(--accent-gold);
+        }
+
+        .price-card.popular:hover {
+            transform: scale(1.05) translateY(-5px);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--accent-gold);
+            color: var(--primary-navy);
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .p-tier {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .p-price {
+            font-size: 3.5rem;
+            font-weight: 800;
+            font-family: 'Montserrat', sans-serif;
+            margin-bottom: 0.5rem;
+            color: var(--primary-navy);
+        }
+
+        .price-card.popular .p-price,
+        .price-card.popular .p-tier {
+            color: var(--white);
+        }
+
+        .p-desc {
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+            height: 40px;
+        }
+
+        .price-card.popular .p-desc {
+            color: var(--text-light);
+        }
+
+        .p-features {
+            list-style: none;
+            margin-bottom: 2.5rem;
+            text-align: left;
+        }
+
+        .p-features li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .p-features li::before {
+            content: '✓';
+            color: var(--accent-gold);
+            font-weight: bold;
+        }
+
+        .price-card .btn {
+            width: 100%;
+        }
+
+        /* Order Section */
+        .order-section {
+            background-color: var(--primary-navy);
+            padding: 6rem 0;
+            color: var(--white);
+            position: relative;
+        }
+
+        .order-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 3rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .order-section .section-header h2 {
+            color: var(--white);
+        }
+
+        .order-section .section-header p {
+            color: var(--text-light);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        select.form-control option {
+            background: var(--primary-navy);
+            color: var(--white);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            font-size: 1.1rem;
+            padding: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 4rem;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                text-align: center;
+            }
+
+            .hero-text p {
+                margin: 0 auto 2.5rem;
+            }
+
+            .hero-text h1 {
+                font-size: 2.8rem;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .price-card.popular {
+                transform: scale(1);
+            }
+
+            .price-card.popular:hover {
+                transform: translateY(-5px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+
+            .sig-pro {
+                flex-direction: column;
+                text-align: center;
+                border-left: none;
+                border-top: 4px solid var(--accent-gold);
+                padding-left: 0;
+                padding-top: 1rem;
+            }
+
+            .sig-contacts {
+                flex-direction: column;
+                gap: 0.3rem;
+            }
+
+            .sig-socials {
+                justify-content: center;
+            }
+
+            .order-container {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="hero">
+        <nav>
+            <div class="container">
+                <div class="logo">Signature<span>Pro</span></div>
+                <a href="#order" class="btn btn-outline">Order Now</a>
+            </div>
+        </nav>
+
+        <div class="hero-content">
+            <div class="container hero-grid">
+                <div class="hero-text fade-in">
+                    <h1>Turn Every Email Into a <span>Marketing Tool</span></h1>
+                    <p>Professional, clickable HTML email signatures — built for Gmail, Outlook & Apple Mail</p>
+                    <a href="#order" class="btn btn-primary">Get My Signature</a>
+                </div>
+
+                <div class="hero-visual fade-in" style="transition-delay: 0.2s;">
+                    <div class="before-after-container">
+                        <div class="ba-split">
+                            <!-- Before -->
+                            <div class="ba-box">
+                                <span class="ba-label">Before</span>
+                                <div class="sig-plain">
+                                    <p>--<br>
+                                        Alex Smith<br>
+                                        Consultant<br>
+                                        alex@email.com<br>
+                                        555-0198</p>
+                                </div>
+                            </div>
+                            <!-- After -->
+                            <div class="ba-box">
+                                <span class="ba-label">After</span>
+                                <div class="sig-pro">
+                                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=150&q=80"
+                                        alt="Professional Headshot" class="sig-photo">
+                                    <div class="sig-details">
+                                        <h4>Alex Smith</h4>
+                                        <span class="title">Senior Strategy Consultant</span>
+                                        <div class="sig-contacts">
+                                            <span>📞 (555) 019-8822</span>
+                                            <span>🌐 signaturepro.com</span>
+                                        </div>
+                                        <div class="sig-socials">
+                                            <span class="s-icon" style="background:#0077B5;"></span>
+                                            <span class="s-icon" style="background:#1DA1F2;"></span>
+                                            <span class="s-icon" style="background:#E1306C;"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="features">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Why Choose Professional Signatures?</h2>
+                <p>Make a lasting impression with every email you send. Our designs are built to look great and drive
+                    engagement.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="f-icon">📱</div>
+                    <h3>Mobile Responsive</h3>
+                    <p>Designed to scale beautifully across all mobile and desktop email clients.</p>
+                </div>
+                <div class="feature-card fade-in" style="transition-delay: 0.1s;">
+                    <div class="f-icon">🖱️</div>
+                    <h3>Clickable Social Icons</h3>
+                    <p>Drive traffic directly to your LinkedIn, Twitter, and company pages.</p>
+                </div>
+                <div class="feature-card fade-in" style="transition-delay: 0.2s;">
+                    <div class="f-icon">✉️</div>
+                    <h3>Works on All Clients</h3>
+                    <p>Fully compatible with Gmail, Outlook, Apple Mail, and Yahoo.</p>
+                </div>
+                <div class="feature-card fade-in" style="transition-delay: 0.3s;">
+                    <div class="f-icon">🎨</div>
+                    <h3>Custom Branding</h3>
+                    <p>Perfectly matched to your company's colors, fonts, and style guidelines.</p>
+                </div>
+                <div class="feature-card fade-in" style="transition-delay: 0.4s;">
+                    <div class="f-icon">⚡</div>
+                    <h3>Fast 24hr Turnaround</h3>
+                    <p>Get your brand-new, polished signature ready within two business days.</p>
+                </div>
+                <div class="feature-card fade-in" style="transition-delay: 0.5s;">
+                    <div class="f-icon">📋</div>
+                    <h3>Easy Install</h3>
+                    <p>Simple copy-paste installation with step-by-step video instructions provided.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-header fade-in text-center">
+                <h2 style="text-align: center;">Simple, Transparent Pricing</h2>
+                <p style="text-align: center;">Invest once, impress forever. Choose the package that suits your
+                    business.</p>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Basic -->
+                <div class="price-card fade-in">
+                    <h3 class="p-tier">Basic</h3>
+                    <div class="p-price">$19</div>
+                    <p class="p-desc">Perfect for freelancers starting out.</p>
+                    <ul class="p-features">
+                        <li>Name & Title</li>
+                        <li>Phone & Website Link</li>
+                        <li>Standard layout</li>
+                        <li>1 Revision</li>
+                    </ul>
+                    <a href="#order" class="btn btn-outline" onclick="selectPackage('Basic')">Order Now</a>
+                </div>
+
+                <!-- Business -->
+                <div class="price-card popular fade-in" style="transition-delay: 0.2s;">
+                    <span class="popular-badge">Most Popular</span>
+                    <h3 class="p-tier">Business</h3>
+                    <div class="p-price">$39</div>
+                    <p class="p-desc">Ideal for professionals wanting full brand presence.</p>
+                    <ul class="p-features">
+                        <li>Everything in Basic</li>
+                        <li>Company Logo & Headshot</li>
+                        <li>Clickable Social Icons</li>
+                        <li>Static Promotional Banner</li>
+                        <li>3 Revisions</li>
+                    </ul>
+                    <a href="#order" class="btn btn-primary" onclick="selectPackage('Business')">Order Now</a>
+                </div>
+
+                <!-- Premium -->
+                <div class="price-card fade-in" style="transition-delay: 0.4s;">
+                    <h3 class="p-tier">Premium</h3>
+                    <div class="p-price">$69</div>
+                    <p class="p-desc">For agencies and heavy email marketers.</p>
+                    <ul class="p-features">
+                        <li>Everything in Business</li>
+                        <li>Animated GIF Banner</li>
+                        <li>3 Layout Variants (Desktop/Mobile focus)</li>
+                        <li>Dark Mode Optimization</li>
+                        <li>Priority Next-Day Turnaround</li>
+                    </ul>
+                    <a href="#order" class="btn btn-outline" onclick="selectPackage('Premium')">Order Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="order-section" id="order">
+        <div class="container">
+            <div class="section-header fade-in" style="text-align: center;">
+                <h2>Ready to Upgrade Your Emails?</h2>
+                <p style="margin: 0 auto;">Fill out the form below to get started. We'll reach out within 24 hours.</p>
+            </div>
+
+            <div class="order-container fade-in">
+                <form id="orderForm"
+                    onsubmit="event.preventDefault(); alert('Thank you for your order! We will be in touch shortly.');">
+                    <div class="form-group">
+                        <label class="form-label" for="fullName">Full Name</label>
+                        <input type="text" id="fullName" class="form-control" placeholder="John Doe" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email Address</label>
+                        <input type="email" id="email" class="form-control" placeholder="john@company.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="businessName">Business Name</label>
+                        <input type="text" id="businessName" class="form-control" placeholder="Acme Corp">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="package">Select Package</label>
+                        <select id="package" class="form-control" required>
+                            <option value="">-- Choose a Package --</option>
+                            <option value="Basic">Basic ($19)</option>
+                            <option value="Business">Business ($39) - Most Popular</option>
+                            <option value="Premium">Premium ($69)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="requests">Special Requests / Brand Details</label>
+                        <textarea id="requests" class="form-control"
+                            placeholder="E.g., We use HEX #FF0000. Please include links to LinkedIn and Twitter."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary submit-btn">Submit Order ➔</button>
+                </form>
+            </div>
+
+            <div class="footer-bottom">
+                &copy; 2026 SignaturePro. All rights reserved. Designed for professional communication.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Pre-select package based on pricing table click
+        function selectPackage(packageName) {
+            const selectElement = document.getElementById('package');
+            if (selectElement) {
+                selectElement.value = packageName;
+            }
+        }
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach((element) => {
+            observer.observe(element);
+        });
+
+        // Add visible class immediately to elements in viewport on load
+        setTimeout(() => {
+            document.querySelectorAll('.fade-in').forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight) {
+                    el.classList.add('visible');
+                }
+            });
+        }, 100);
+    </script>
+</body>
+
+</html>
